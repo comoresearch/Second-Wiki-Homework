@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiki培训 - 成员信息卡片</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-color: #f5f7fa;
+            color: #333;
+            padding: 20px;
+            line-height: 1.5;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            padding: 30px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            color: #2c6b2f;
+            margin-bottom: 10px;
+            font-size: 2.2rem;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+        
+        .description {
+            background-color: #f0f7f0;
+            border-left: 4px solid #2c6b2f;
+            padding: 15px 20px;
+            border-radius: 4px;
+            margin-bottom: 30px;
+        }
+        
+        .description h2 {
+            color: #2c6b2f;
+            margin-bottom: 8px;
+        }
+        
+        .description ul {
+            padding-left: 20px;
+        }
+        
+        .description li {
+            margin-bottom: 5px;
+        }
+        
+        .card-section {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .state-label {
+            text-align: center;
+            font-weight: bold;
+            color: #2c6b2f;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        /* 卡片样式 */
+        .member-card {
+            width: 280px;
+            background-color: #2c6b2f;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .card-avatar {
+            height: 200px;
+            width: 100%;
+            background-color: #e6d5c3;
+            background-image: url('https://s41.ax1x.com/2026/04/16/pes7fOS.png');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .avatar-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background: linear-gradient(to top, rgba(44, 107, 47, 0.8), transparent);
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .plus-icon {
+            color: white;
+            font-size: 1.2rem;
+            margin-right: 10px;
+        }
+        
+        .member-name {
+            color: white;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+        
+        .member-info {
+            padding: 20px;
+            color: white;
+            transition: all 0.4s ease;
+        }
+        
+        .member-major {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        
+        .member-quote {
+            max-height: 0;
+            overflow: hidden;
+            color: white;
+            font-style: italic;
+            padding-top: 0;
+            transition: all 0.4s ease;
+            opacity: 0;
+        }
+        
+        /* 悬浮状态 */
+        .member-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .member-card:hover .member-quote {
+            max-height: 100px;
+            padding-top: 15px;
+            opacity: 1;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* 代码展示区域 */
+        .code-section {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #2d2d2d;
+            padding: 12px 20px;
+            border-bottom: 1px solid #3e3e3e;
+        }
+        
+        .code-title {
+            font-weight: 600;
+            color: #fff;
+        }
+        
+        .copy-btn {
+            background-color: #2c6b2f;
+            color: white;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background-color 0.2s;
+        }
+        
+        .copy-btn:hover {
+            background-color: #3a8c3f;
+        }
+        
+        pre {
+            padding: 20px;
+            overflow-x: auto;
+            line-height: 1.5;
+            font-size: 0.95rem;
+        }
+        
+        .instruction {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 30px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .instruction h2 {
+            color: #2c6b2f;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .instruction ol {
+            padding-left: 20px;
+        }
+        
+        .instruction li {
+            margin-bottom: 12px;
+        }
+        
+        .note {
+            background-color: #fff8e1;
+            border-left: 4px solid #ffc107;
+            padding: 12px 15px;
+            margin-top: 15px;
+            border-radius: 4px;
+        }
+        
+        .demo-label {
+            display: inline-block;
+            background-color: #2c6b2f;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .card-section {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-address-card"></i> Wiki成员信息卡片</h1>
+            <p class="subtitle">交互式卡片设计与实现 - Wiki培训作业</p>
+        </header>
+        
+        <section class="description">
+            <h2>作业要求与实现思路</h2>
+            <ul>
+                <li><strong>需求：</strong>创建一个可以展示成员信息的卡片，需要展示队员的基本信息和格言</li>
+                <li><strong>实现思路：</strong>采用默认和悬浮两种形态。默认状态下主要展示照片、姓名与专业；鼠标悬浮后展开格言部分</li>
+                <li><strong>优点：</strong>节省页面空间，增强互动感，通过纯CSS实现，简洁高效</li>
+            </ul>
+        </section>
+        
+        <div class="demo-label">效果演示（将鼠标悬停在右侧卡片上）</div>
+        
+        <section class="card-section">
+            <div class="card-column">
+                <div class="member-card">
+                    <div class="card-avatar">
+                        <div class="avatar-overlay">
+                            <i class="fas fa-plus plus-icon"></i>
+                            <div class="member-name">Qiurui Wang</div>
+                        </div>
+                    </div>
+                    <div class="member-info">
+                        <div class="member-name">Qiurui Wang</div>
+                        <div class="member-major">Chemistry</div>
+                        <div class="member-quote">No tears for what has been, no dread for what's to come.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
